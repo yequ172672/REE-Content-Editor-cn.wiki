@@ -1,171 +1,173 @@
-**New game support checklist**
-- generate list file
-- verify mesh, tex, check mot/motlist/mottree versions (+ update relevant enums and enum conversions)
-- verify mesh skinWeightCount
-- deal with RSZ dumps
-- file tester: run all formats; fix all formats that should be working
-- update ree-lib-resources
+> 本页翻译自[上游 Wiki](https://github.com/kagenocookie/REE-Content-Editor/wiki/TODOs)，基准为当前上游页面版本。以下内容是上游项目的 TODO 与开发笔记，不代表本分叉承诺的开发路线。
 
-**Known issues**
-- scene edit modes like to bug out when the target object is hidden/disabled
-- RE4(?) nvidia(?) issue, sometimes meshes with skeletons get fucked in render?
-- force re-init mesh components if they were initially hidden
-- potential aiwayp mesh issue - see dd2 world aiwayp in undersea shrine area, big janky black mesh line sometimes when looking from the right angle
+**新游戏支持检查清单（New game support checklist）**
+- 生成 list file（文件列表）
+- 验证 mesh、tex，检查 mot/motlist/mottree 版本（并更新相关枚举和枚举转换）
+- 验证 mesh skinWeightCount
+- 处理 RSZ dump
+- 文件测试器：运行所有格式；修复所有应该可以工作的格式
+- 更新 ree-lib-resources
 
-**1.0 release target features**
-- major features
-    - graphics overhaul (PBR, maybe vulkan)
-    - "full" navmesh support
-    - make every piece of app UI translatable
-- very wanted
-    - more feature documentation
-    - resolve all known and solvable issues
-    - expand aimap support (waypoints)
-    - track editor for clips and timelines
-    - multi-viewport support? (imgui backend swap - https://github.com/HexaEngine/Hexa.NET.ImGui#multi-viewport-support)
+**已知问题（Known issues）**
+- 场景编辑模式在目标对象隐藏/禁用时容易出错
+- RE4(?) nvidia(?) 问题：带骨架的网格有时会在渲染时出现异常？
+- 如果网格组件最初处于隐藏状态，强制重新初始化它们
+- 可能存在 aiwayp 网格问题——参见 dd2 世界的 undersea shrine 区域；从某个角度观察时，有时会出现很大的杂乱黑色网格线
 
-**Nice to have**
-- general
-    - 2-dimension (planar) movement gizmo control
-    - if "publish" for the same mod is detected several times in one session, add a "For testing, you can simply apply patches instead" text somewhere
-    - local/global transform gizmo toggle
-    - multi selection (in an relevant UI and/or 3D scene view)
-    - selectable userdata instance references (e.g. RE4 gimmick_st43_300_p000.scn barrel HitController before/after)
-    - adjust extension parsing to allow "3.5_whatever.tex.143221013
-    - rsz data filtering (.user files or inside gameobject component data)
-    - asset drag/drop into scenes + auto mesh component setup
-    - PAK file compression settings
-    - basic collider shapes in toolbar
-    - RSZ object / game object / component templates
-    - rsz copy/paste customization configs via the yaml conigs (e.g. randomize guids), show some sort of UI or auto-edit values where appropriate
-        - RE4: `classes: app.Context: clone: ID: randomize`
-        - RE9: item StaticInstanceIds ?
-    - add a "get all active files (including bundle)" method (specifically for the MessageManager so it can fetch custom names)
-- file support
-    - gpuc 3D mesh preview, figure out editing
+**1.0 发布目标功能（1.0 release target features）**
+- 主要功能
+    - 图形系统全面改进（PBR，也许包括 vulkan）
+    - “完整”的 navmesh 支持
+    - 使应用 UI 的每个部分都可翻译
+- 非常希望加入
+    - 更多功能文档
+    - 解决所有已知且可解决的问题
+    - 扩展 aimap 支持（waypoints）
+    - clip 和 timeline 的轨道编辑器
+    - 多视口支持？（imgui 后端切换 - https://github.com/HexaEngine/Hexa.NET.ImGui#multi-viewport-support）
+
+**锦上添花（Nice to have）**
+- 通用
+    - 二维（平面）移动 gizmo 控制
+    - 如果同一会话中多次检测到同一个 mod 被“publish”，在某处添加 “For testing, you can simply apply patches instead” 文本
+    - 本地/全局变换 gizmo 切换
+    - 多选（在相关 UI 和/或 3D 场景视图中）
+    - 可选择的 userdata 实例引用（例如 RE4 gimmick_st43_300_p000.scn 中 barrel HitController 的前后状态）
+    - 调整扩展名解析，以允许 “3.5_whatever.tex.143221013”
+    - RSZ 数据过滤（.user 文件或 gameobject 组件数据内部）
+    - 将资源拖放到场景中，并自动设置 mesh 组件
+    - PAK 文件压缩设置
+    - 工具栏中的基本碰撞体形状
+    - RSZ 对象 / 游戏对象 / 组件模板
+    - 通过 yaml conigs 自定义 rsz 复制/粘贴配置（例如随机化 guid），在适当位置显示某种 UI 或自动编辑值
+        - RE4：`classes: app.Context: clone: ID: randomize`
+        - RE9：item StaticInstanceIds？
+    - 添加 “get all active files (including bundle)” 方法（具体供 MessageManager 获取自定义名称）
+- 文件支持
+    - gpuc 3D 网格预览，研究如何编辑
     - jcns re9__ch0100_45_01.jcns.35
     - rmesh
-    - mdf2 diff handler (mainly for upgrading with game updates)
-- bundles
-    - load bundles directly from arbitrary paths
-        - store such paths as "name###bundle_path" both for parsing and for imgui display (and tooltip for full path in case there's dupes in the UI)
-    - bundle mod file overview
-        - something similar to ModOrganizer's conflict detection
-        - see a file tree list and a note saying which mod is supplying it, which mods are merged into it, which mods are overridden
-    - support bundle dependencies on other bundles
-    - multi platform publish
-    - multiple target paths per resource (copy one file to multiple outputs, e.g. replace multiple variant meshes with the same mesh)
-- navmesh features
-    - support deleting "selected" Boundary link pair
-    - support navigation exclusions (use collision group masks instead of cfils? include "no cfil" as an option?)
-    - other non-mcol collider types?
-    - waypoint map file editing
-- scripting features
-    - add macro button to file editors
-    - support custom macro context parameters (e.g. "scene" when opening from scene view, "file" when opening from a file editor)
-        - I imagine this would work kind of like groups and filter for the macro list based on how it's opened, like a context type for scene macros, file (format specific?) macros, ...
-    - custom hotkeys for macros (need to handle key conflicts though so that might get messy without a bit of a rewrite for how key binds work)
-    - lua script input parameters
-        - for scripts that need additional parameters, introduce a new helper class that lets the script define its parameters and map it to an imgui window
-        - the API could be something like this: `local params = input.params({ path = { type = "string", required = true }, optionalBool = { type = "bool" } })`
-        - the script blocks until the user confirms the inputs, or throws a ScriptExecutionCancelled exception if it's cancelled
-        - might need to adjust how scripts are called so they don't block the main thread (maybe change it run as async Task, maybe full second thread (would need to work around UI multithreading issues then though), maybe a per-macro setting, maybe it's fine to always do that)
-    - [rejected: sounds like a security issue waiting to happen] add bundle installer .lua scripts?
-- file conversions
-    - mdf2: define configs for reference base mdf2 files (character, static mesh, ...) and auto convert based on names
-- meshes
-    - swap to https://github.com/ufbx/ufbx for fbx import?
-    - find a better fbx exporter; alternatively, fix glb weight export and interface to fbx through blender / other tools
-    - .blend import features
-        - automate texture + mdf2 setup based on blend file
-        - similar _could_ be done on .glb but would probably be more strict on using actual standard setups compared to REE packed textures
+    - mdf2 差异处理器（主要用于随游戏更新升级）
+- bundles（资源包）
+    - 直接从任意路径加载 bundle
+        - 将这些路径存储为 “name###bundle_path”，同时用于解析和 imgui 显示（如果 UI 中有重复项，还要在工具提示中显示完整路径）
+    - bundle mod 文件概览
+        - 类似 ModOrganizer 的冲突检测
+        - 显示文件树列表，并注明哪个 mod 提供该文件、哪些 mod 被合并到其中、哪些 mod 覆盖了它
+    - 支持 bundle 对其他 bundle 的依赖
+    - 多平台发布
+    - 每个资源支持多个目标路径（将一个文件复制到多个输出位置，例如用同一个网格替换多个变体网格）
+- navmesh 功能
+    - 支持删除“已选中的” Boundary 链接对
+    - 支持导航排除（使用碰撞组掩码代替 cfils？包含 “no cfil” 选项？）
+    - 其他非 mcol 的碰撞体类型？
+    - waypoint 地图文件编辑
+- 脚本功能
+    - 为文件编辑器添加宏按钮
+    - 支持自定义宏上下文参数（例如从场景视图打开时传入 “scene”，从文件编辑器打开时传入 “file”）
+        - 我设想它的工作方式类似于分组，并根据宏的打开方式筛选宏列表，也就是为场景宏、文件（特定格式？）宏等设置上下文类型……
+    - 宏自定义快捷键（需要处理按键冲突，因此如果不稍微重写按键绑定的工作方式，可能会变得很复杂）
+    - Lua 脚本输入参数
+        - 对于需要额外参数的脚本，引入一个新的辅助类，让脚本定义参数并将它映射到 imgui 窗口
+        - API 可以类似这样：`local params = input.params({ path = { type = "string", required = true }, optionalBool = { type = "bool" } })`
+        - 脚本会阻塞，直到用户确认输入；如果取消，则抛出 ScriptExecutionCancelled 异常
+        - 可能需要调整脚本调用方式，使其不会阻塞主线程（也许改为 async Task，也许使用完整的第二线程，但那样还需要绕过 UI 多线程问题；也许设置为每个宏单独配置，也许始终这样做也没问题）
+    - [已否决：听起来像是一个等待出现安全问题的功能] 添加 bundle installer .lua 脚本？
+- 文件转换
+    - mdf2：为参考基础 mdf2 文件（角色、静态网格……）定义配置，并根据名称自动转换
+- 网格
+    - 改用 https://github.com/ufbx/ufbx 进行 fbx 导入？
+    - 寻找更好的 fbx 导出器；或者修复 glb 权重导出，并通过 Blender / 其他工具连接到 fbx
+    - .blend 导入功能
+        - 根据 blend 文件自动设置纹理和 mdf2
+        - .glb 也可以进行类似处理，但与 REE 打包纹理相比，可能需要更加严格地遵循实际的标准设置
     - blend shapes
-- scene editing
-    - change OBB size handles to move only one side (e.g. move origin together with resize)
-    - spotlight: more accurate range / cone handling?
-    - support showing only the single selected object's collisions
-    - singular gizmo types (pos/rot/scale/free)
-    - find references to an object or scene file (finds all hierarchy references)
-    - edit mode: terrain / height fields
-    - support instantiating a prefab inside a game object (based on prefab path), including "revert to prefab" and "find prefab changes" options
+- 场景编辑
+    - 更改 OBB 尺寸手柄，使其只移动一侧（例如调整尺寸时同时移动原点）
+    - 聚光灯：更准确的范围/锥体处理？
+    - 支持只显示单个选中对象的碰撞体
+    - 单独的 gizmo 类型（pos/rot/scale/free）
+    - 查找对象或场景文件的引用（查找所有层级引用）
+    - 编辑模式：地形/高度场
+    - 支持在游戏对象内部实例化 prefab（基于 prefab 路径），包括 “revert to prefab” 和 “find prefab changes” 选项
 - motlist
-    - behavior clip filtering
-    - add automatic optimized compression choice for imported anims (should be doable based on the values calculated in `Motfile.RecomputeDenormalizationParams`)
-    - clip trimming (expand the `Paste (Customize)` and add a start/end option there?)
-    - mottree node graph
-    - figure out what the motion "switch" does (~ .motlist.85)
-    - behavior clip logic preview
-        - app.player.RotationSpeedTrack (DMC5 - affects root rotation)
-        - RequestSetCollider tracks
-- mesh viewer/mdf2:
-    - add warning for different weight limits (RE4 4 vs 8 weight mmtrs)
+    - behavior clip 过滤
+    - 为导入的动画添加自动优化压缩选项（应当可以根据 `Motfile.RecomputeDenormalizationParams` 中计算的值实现）
+    - clip 裁剪（展开 `Paste (Customize)`，并在那里添加起始/结束选项？）
+    - mottree 节点图
+    - 弄清 motion “switch” 的作用（~ .motlist.85）
+    - behavior clip 逻辑预览
+        - app.player.RotationSpeedTrack（DMC5——影响根旋转）
+        - RequestSetCollider 轨道
+- mesh viewer/mdf2：
+    - 针对不同权重上限发出警告（RE4 为 4 个权重，另有 8 个权重的 mmtrs）
 - pak browser
-    - support opening pak browser from unpacked folder instead of paks
-    - reuse previous window from PAK browser when opening new files
-- niche
-    - RE4 tiling terrain shader
+    - 支持从解包文件夹而不是 paks 打开 pak browser
+    - 打开新文件时复用 PAK browser 的上一个窗口
+- 小众功能
+    - RE4 平铺地形着色器
 - tex
-    - support multi-image textures
-    - auto generate non-streaming tex counterpart on publish (grab mip2+)
-    - allow moving tex viewer instead of pan when clicking on non-image area, or add a dead zone?
-    - support NRRx to NRMR conversion
-    - native linux GPU support for BC6/7 (if possible?)
-    - save .uvs patterns to individual images
-- other
-    - file list generation for custom mod PAKs
-- misc improvements
-    - support custom RszInstance default values / templates
-    - improve default themes
-    - remember fullscreen/normal window state
-    - figure out a way to store multi-color icon color lists that doesn't allocate arrays per frame while still allowing real time color change
-    - prevent stack overflow crash with circular RSZ references (assuming they're even technically valid - if we ever encounter any files like that in the wild)
-    - separate vanilla and bundle thumbnails
-- other improvements
-    - move per-component visibility checks somewhere to scene root so we don't need to individually check inside every component
-    - resource unload for streamed / auto-loaded scenes isn't yet implemented
-        -> how would we deal with this?
-        - possible reference sources:
-            1. resource fields in any open scene (note: mostly irrelevant, we don't load every single referenced resource)
-            2. "arbitrary" references like ground components with no direct references (these should probably just unload after processing their shit)
-            3. open editors (direct editor)
-            4. nested / embedded editors
-        - 1 and 2 can be resolved with an IResourceHolderComponent interface that returns an `IEnumerable<string>`
-        - ideally if we're gonna run this as a sort of garbage collector, we'd wanna stagger these checks
-        - scenes currently don't unload at all
-        - resources don't stop being used outside of user input (open files list) which is also main thread only
-        - this means that as long as we trigger the "garbage collection" in sync (e.g. start of frame), it won't trigger a race condition issue
-        - so then, iterate through all scenes and collect all references, one scene per frame, and if we've reached the last scene, trigger collection for anything open that wasn't also referenced anywhere
-        - if the total scene count changes before collection finishes, reset collection back 0
-        - instead of one scene per tick, maybe do more based on scene count, we want at most 10s per full collection
-    - scenes cannot be manually unloaded except by restarting the app or changing game
-        - addition to resource unload algorithm
-        - root scenes and modified scenes always stay active as well as their direct referenced resources
-        - maybe a flag on scene to mark it as AutoCollectable if it was auto-opened
-- other feature requests
+    - 支持多图像纹理
+    - 发布时自动生成非 streaming 的 tex 对应文件（提取 mip2 及以上）
+    - 在点击非图像区域时允许移动 tex viewer，而不是平移，或添加死区？
+    - 支持 NRRx 转 NRMR
+    - 原生 Linux GPU 支持 BC6/7（如果可能？）
+    - 将 .uvs 图案保存到独立图像
+- 其他
+    - 为自定义 mod PAK 生成文件列表
+- 杂项改进
+    - 支持自定义 RszInstance 默认值/模板
+    - 改进默认主题
+    - 记住全屏/普通窗口状态
+    - 想办法存储多色图标颜色列表：既不必每帧分配数组，又能实时改变颜色
+    - 防止循环 RSZ 引用导致堆栈溢出崩溃（假设它们在技术上确实有效，或者未来在实际文件中遇到这类情况）
+    - 分离原版和 bundle 缩略图
+- 其他改进
+    - 将每个组件的可见性检查移到场景根节点的某处，这样就不必在每个组件内部单独检查
+    - 流式/自动加载场景的资源卸载尚未实现
+        -> 应该如何处理？
+        - 可能的引用来源：
+            1. 任何已打开场景中的资源字段（注意：我们不会加载每个被引用的资源，因此大多不相关）
+            2. “任意”引用，例如没有直接引用的 ground 组件（处理完这些内容后，它们可能应直接卸载）
+            3. 已打开的编辑器（直接编辑器）
+            4. 嵌套/嵌入的编辑器
+        - 1 和 2 可以通过 IResourceHolderComponent 接口解决，该接口返回一个 `IEnumerable<string>`
+        - 如果要把它作为某种垃圾回收来运行，最好错开这些检查
+        - 当前场景完全不会卸载
+        - 除用户输入（打开文件列表）之外，资源不会停止被使用；而用户输入也只在主线程上发生
+        - 这意味着，只要我们同步触发“垃圾回收”（例如在帧开始时），就不会触发竞态条件
+        - 然后遍历所有场景并收集所有引用，每帧处理一个场景；如果已经到达最后一个场景，就触发收集，将所有处于打开状态但没有被任何地方引用的内容回收
+        - 如果收集完成前场景总数发生变化，则将收集重置回 0
+        - 与其每个 tick 处理一个场景，也许可以根据场景数量多处理一些；希望一次完整收集最多耗时 10 秒
+    - 场景不能手动卸载，只能通过重启应用或切换游戏
+        - 作为资源卸载算法的一部分
+        - 根场景和已修改场景，以及它们直接引用的资源，始终保持活动
+        - 也许可以在场景上添加 AutoCollectable 标志，用于标记自动打开的场景
+- 其他功能请求
     - re9 app.Enumeration injector
 
-**Entity features**
-- support creating new entities that have string IDs (RE9)
-- checkbox to auto-update other language translations (e.g. edited English into all other languages)
-    - maybe include auto MTL translation option as well
-- enum modifications (interop with REE-Enum-Injector)
-    - custom new enum entries - only through entities?
-    - note: multiple different entities can affect the same enum (dd2 app.CharacterID - ch2 monster, ch3 npc, ch1 pawns)
-- finish up DD2 item support
-    - enum injector integration (done)
-    - ingame integration - may need to add bundle "entities" support for icons
-        - I'm thinking splitting bundles into editor-time (normal bundles) and "light runtime bundle.json" for ingame stuff a.k.a. DD2CE
-- enum injection reqs for dd2 armor style data:
-    - override GetValues() and GetNames() via c++ (the dictionaries are initialized in ItemManager.initPartsInfo via substring hacks)
-        - we can manually call initPartsInfo() later and the dicts seem to update based on c++ injected enums (basically what the method does is for all the style dicts, TrimExcess() and then populate with Enum.GetNames() + Eum.GetValues())
+**实体功能（Entity features）**
+- 支持创建具有字符串 ID 的新实体（RE9）
+- 添加复选框，自动更新其他语言的翻译（例如将已编辑的英文同步到所有其他语言）
+    - 也许还应包含自动 MTL 翻译选项
+- 枚举修改（与 REE-Enum-Injector 互操作）
+    - 自定义新增枚举项——只能通过实体实现？
+    - 注意：多个不同实体可能影响同一个枚举（dd2 app.CharacterID——ch2 monster、ch3 npc、ch1 pawns）
+- 完成 DD2 物品支持
+    - enum injector 集成（已完成）
+    - 游戏内集成——可能需要为图标添加 bundle “entities” 支持
+        - 我在考虑将 bundle 拆成编辑器时使用的 bundle（普通 bundle）和游戏内使用的 “light runtime bundle.json”，即 DD2CE
+- dd2 armor style 数据的枚举注入要求：
+    - 通过 c++ 重写 GetValues() 和 GetNames()（字典在 ItemManager.initPartsInfo 中通过子字符串技巧初始化）
+        - 之后可以手动调用 initPartsInfo()，字典似乎会根据 c++ 注入的枚举更新（该方法基本上会对所有样式字典执行 TrimExcess()，然后使用 Enum.GetNames() + Eum.GetValues() 填充）
 
-**Far down the line**
-- graphics optimizations
-    - occlusion culling (probably through an occlusion mesh render pass)
-    - streamline mesh buffers? (use one buffer per full mesh instead of separate submesh buffers); would also simplify LODs
-    - LODs (might require streamline mesh buffers to be usable)
-    - switch to Vulkan?
-- audio
+**很久以后（Far down the line）**
+- 图形优化
+    - 遮挡剔除（可能通过遮挡网格渲染通道实现）
+    - 简化网格缓冲区？（完整网格使用一个缓冲区，而不是每个子网格使用单独缓冲区）；这也会简化 LOD
+    - LOD（可能需要先简化网格缓冲区才能使用）
+    - 切换到 Vulkan？
+- 音频
     - https://github.com/Silvris/RingingBloom
     - https://www.nexusmods.com/devilmaycry5/mods/1870
     - https://github.com/vgmstream/vgmstream/tree/master
@@ -175,16 +177,16 @@
     - https://github.com/hpxro7/wwiseutil
     - https://github.com/bnnm/wwiser
     - https://github.com/seifhassine/REasy
-- hopium features
-    - live motfsm2 preview
-    - live efx preview
+- hopium 功能
+    - 实时 motfsm2 预览
+    - 实时 efx 预览
 
-**Test sample files**
+**测试样例文件（Test sample files）**
 
-small user (single object)
+小型 user（单个对象）
 E:\mods\dd2\REtool\re_chunk_000\natives\stm\appsystem\ch\common\human\userdata\parameter\job10parameter.user.2
 
-fighter params
+战士参数
 E:\mods\dd2\REtool\re_chunk_000\natives\stm\appsystem\ch\common\human\userdata\parameter\job01parameter.user.2
 
 E:\mods\dd2\REtool\re_chunk_000\natives\stm\appsystem\ch\ch253\011\userdata\ch253011param.user.2
@@ -192,7 +194,7 @@ E:\mods\dd2\REtool\re_chunk_000\natives\stm\appsystem\ch\ch253\011\userdata\ch25
 via.GameObjectRef
 E:\mods\re2r\chunks\natives\stm\sectionroot\userdata\gimmick\door\doorinfo_rpd.user.2
 
-NULL userdata ref
+NULL userdata 引用
 E:\mods\re2r\chunks\natives\stm\sectionroot\sound\resource\snd_userdata\userdata_enemy\em6200\em6200_wwisetagonstoptrigger.user.2
 
 motion "switch" != 0
@@ -206,7 +208,7 @@ re3: natives/stm/escape/character/enemy/em9400/animation/list/em9400_gimmick.mot
 re8 bone + clip + end clip mot
 natives/stm/_ge/character/ch/animation/ch01_6000/motlist/ch01_6000_handsrose.motlist.486
 
-possibly more clip key data?
+可能还有更多 clip key 数据？
 natives/stm/_anotherorder/animation/ch/chc0/motlist/0th/chc0_jack_cha8_0th_com.motlist.663
 
 **GUI**
@@ -215,11 +217,11 @@ natives/stm/gui/ui04/ui0413/ui041301.gui.620035
 natives/stm/gui/ui06/ui0606/ui060601_01.gui.620035
 natives/stm/gui/ui02/ui0233/ui023301.gui.620035
 
-"RootAttributes" without child GUIs: natives/stm/gui/ui04/ui0413/ui041301.gui.620035
+没有子 GUI 的 "RootAttributes"：natives/stm/gui/ui04/ui0413/ui041301.gui.620035
 
-**Navmesh notes**
+**导航网格笔记（Navmesh notes）**
 
-look into AIMapEffectors - I think these work as exclusions and/or dynamic navmesh modifiers
+调查 AIMapEffectors——我认为它们可用作排除项和/或动态导航网格修改器
 
 ```cs
 namespace via::navigation::AIMapEffector {
@@ -269,12 +271,12 @@ public enum PathObjectAttribute : int
 }
 ```
 
-**EFX notes**
+**EFX 笔记（EFX notes）**
 
-It's really painful to be manually re-doing structs each game, can we automate this shit somehow?
-Findings:
+每个游戏都要手动重新制作结构体，实在很痛苦；能否以某种方式自动化？
+调查结果：
 - EffectResource::initialize(via::Stream &)
-- calls via::effect::detail::EffectData::initialize(via::Stream &)
-- which uses a CreateItemFunction[] array, a list of pointers for all deserializer methods of size equal to Item type count
-- each item type has an ::initialize(via::Stream &) method that does a chunk read + assigns values to its fields (mov commands)
-- should be mostly automatable?
+- 调用 via::effect::detail::EffectData::initialize(via::Stream &)
+- 它使用一个 CreateItemFunction[] 数组，其中包含所有反序列化方法的指针，数组大小等于 Item 类型数量
+- 每种 item 类型都有一个 ::initialize(via::Stream &) 方法，该方法读取一个 chunk，并将值分配给其字段（mov 指令）
+- 应该基本可以自动化？

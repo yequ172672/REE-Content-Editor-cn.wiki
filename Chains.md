@@ -1,16 +1,16 @@
-Chains in RE Engine are used to give physics to objects like clothing, accessories, tails, etc. The newer engine versions have two chain file formats (.chain and .chain2) but apart from some minor differences, the data and logic seems mostly the same between both. The chain2 format seems to be used primarily for clothing parts while .chain is used for hair and various scene meshes.
+RE Engine 中的 Chains（链）用于为衣物、饰品、尾巴等对象添加物理效果。较新的引擎版本有两种链文件格式（.chain 和 .chain2）；除了少量差异外，两者的数据和逻辑似乎基本相同。.chain2 格式主要用于衣物部件，而 .chain 用于头发和各种场景网格。
 
-Editing of chain files is supported by opening the main mesh that the chain will be attached to and then selecting or creating a chain file from the Chain toolbar item. Chains require separate chain specific bones to function - these bones are usually named in the format "name_00, name_01, ..., name_end" and they should all be oriented upwards. These bones must also not be present in the .fbxskel file, otherwise the chain won't work on them.
+要编辑链文件，需要先打开将要挂接链的主网格，然后从 Chain 工具栏项目中选择或创建链文件。链要正常工作需要独立的链专用骨骼——这些骨骼通常按 “name_00, name_01, ..., name_end” 的格式命名，并且都应朝上。这些骨骼也不能出现在 .fbxskel 文件中，否则链无法作用于它们。
 
-## Basic overview
-**Groups** are the main thing to edit. Each group represents a singular chain group each with at least two **chain nodes** (bones). The group holds some parameters common between all of its nodes, and the individual nodes also have some parameters to affect their physics behavior. 
+## 基本概览（Basic overview）
+**Groups（组）**是主要的编辑对象。每个组代表一个独立的链组，至少包含两个**chain nodes（链节点）**（骨骼）。组保存其所有节点共用的一些参数，而各节点还拥有影响物理行为的独立参数。
 
-**Collisions** can be used to make the chain collide with the rest of the body instead of going through by attaching custom collisions to any of the bones.
+**Collisions（碰撞体）**可以通过将自定义碰撞体挂接到骨骼上，使链与身体其他部分发生碰撞，而不是直接穿过身体。
 
-**Chain Links** can be used to link chain groups together so they move in unison.
+**Chain Links（链链接）**可以将多个链组连接起来，使它们同步运动。
 
-**Chain settings** are another set of common parameters that can be shared between multiple chain groups, each group needs to have a valid setting.
+**Chain settings（链设置）**是另一组可在多个链组之间共享的通用参数；每个组都必须有有效的设置。
 
-**Wind settings** are also optionally available to modify how a chain behaves when interacting with wind.
+还可以选择使用**Wind settings（风设置）**来调整链与风交互时的行为。
 
-The most important fields are usually at the top of each of the data structures.
+每种数据结构最重要的字段通常位于结构顶部。

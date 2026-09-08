@@ -1,23 +1,23 @@
-## Animation Import / Export
-Meshes and animations can be exported to FBX/GLTF format and then opened from Blender, edited, and imported back into the game's motlist format. Most animation related operations **require** an active mesh to be open in the Mesh Viewer (e.g. a character or whichever object's rigged mesh). Check the [mesh info page](https://github.com/kagenocookie/REE-Content-Editor/wiki/Mesh-editing) for details in regards to opening a main mesh. 
+## 动画导入/导出（Animation Import / Export）
+网格和动画可以导出为 FBX/GLTF 格式，然后在 Blender 中打开和编辑，再导回游戏的 motlist 格式。大多数动画相关操作**要求** Mesh Viewer（网格查看器）中已经打开一个活动网格（例如角色或其他对象的带骨骼网格）。关于如何打开主网格，请参阅[网格信息页面](https://github.com/yequ172672/REE-Content-Editor-cn/wiki/Mesh-editing)。
 
-### Export
-With any supported mesh opened, expand the `Import / Export` section and press `Export`. If any animations are loaded, those can optionally get included with the exported file, but it may take a while for the mesh to be generated if a lot of animations are included. For animations, GLB/GLTF is the most reliable format, FBX sometimes breaks some rotations. Mesh geometry is still more reliably exported via FBX.
+### 导出（Export）
+打开任意受支持的网格，展开 `Import / Export`（导入/导出）区域并按下 `Export`（导出）。如果已加载动画，可以选择将动画一并写入导出文件；不过，包含大量动画时生成网格可能需要一段时间。对于动画，GLB/GLTF 是最可靠的格式，FBX 有时会破坏部分旋转数据。网格几何体仍然更适合通过 FBX 导出。
 
-For blender users, it's recommended to just fully use .glb for animations because it's less likely to cause weird issues. If you still want to use fbx instead, make sure to manually set the frame rate to 60 fps in blender for it to play correctly. 
+对于 Blender 用户，建议动画全程使用 .glb，因为它不容易引发异常。如果仍想使用 fbx，请务必在 Blender 中手动将帧率设为 60 fps，这样才能正确播放。
 
-### Import
-You can select a file (fbx/glb/supported mesh formats) containing animations in the `Animations > Source File` selection and it should act just like if a normal motlist file was selected. Using "Open current motlist in Motlist Editor" button, the file can be opened up and from there, then you can copy any of the individual motion clips into another motlist or save it directly as its own motlist file. GLB/GLTF format is least likely to cause issues on import.
+### 导入（Import）
+可以在 `Animations > Source File`（动画 > 源文件）选择中选取包含动画的文件（fbx/glb/受支持的网格格式），其行为应与选择普通 motlist 文件相同。使用 “Open current motlist in Motlist Editor”（在 Motlist Editor 中打开当前 motlist）按钮即可打开该文件，然后可以将单个 motion clip 复制到另一个 motlist，或直接将其保存为独立的 motlist 文件。GLB/GLTF 格式在导入时最不容易出现问题。
 
-## Animation Retargeting
-NOTE: The retargeting system is incomplete and currently pretty limited. Renaming bones is possible, but only very small transformation changes are _somewhat_ feasible.
+## 动画重定向（Animation Retargeting）
+注意：重定向系统尚未完成，目前功能相当有限。可以重命名骨骼，但目前只有非常小的变换修改在一定程度上可行。
 
-It is possible to copy animations from one game and paste it into another game's motlist file. When the games have different bone naming schemes / structures, the bones need to be mapped to the target game's skeleton. 
+可以将一个游戏中的动画复制并粘贴到另一个游戏的 motlist 文件中。如果两个游戏的骨骼命名方案/结构不同，就必须将骨骼映射到目标游戏的骨架。
 
-Bone name mappings are defined in JSON files [here](https://github.com/kagenocookie/REE-Content-Editor/tree/master/configs/mot_retargeting), purposely made easy to modify by anyone. If you think they could be improved upon, feel free to modify the lists or add new mapping configurations. The configs get refreshed whenever the retargeting menu is opened. Bone layouts can be compared through blender, any ingame joint visualization features, or guessed from their names. Games close in release time usually have more similar bone structures and naming schemes.
+骨骼名称映射定义在 [此处](https://github.com/kagenocookie/REE-Content-Editor/tree/master/configs/mot_retargeting) 的 JSON 文件中，特意设计为任何人都能轻松修改。如果你认为映射可以改进，欢迎修改列表或添加新的映射配置。打开重定向菜单时，配置会刷新。可以通过 Blender、游戏内骨骼可视化功能，或根据名称推测来比较骨骼布局。发布时间接近的游戏通常拥有更相似的骨骼结构和命名方案。
 
-Open up the two motlist files you wish to copy from and paste to in the editor. Right clicking on a mot file in the list gives you the option to copy/paste/paste(retarget) individual motion data. Retargeting will open the retargeting window where you can select which config to use and preview the changes made to the data. Press "Confirm rename" to rename the bones. 
+在编辑器中打开要复制和粘贴的两个 motlist 文件。右键列表中的 mot 文件，可以选择复制/粘贴/粘贴（重定向）单个运动数据。重定向会打开重定向窗口，在其中选择要使用的配置并预览对数据所做的更改。按下 “Confirm rename（确认重命名）” 可以重命名骨骼。
 
-When pasting, the motlist will only be modified after you confirm the replacement ("Confirm Replace" button). When retargeting on an already existing motion, changes are immediate.
+粘贴时，只有确认替换（“Confirm Replace（确认替换）” 按钮）后 motlist 才会修改。对已经存在的运动执行重定向时，更改会立即生效。
 
 <img width="644" height="658" alt="image" src="https://github.com/user-attachments/assets/4ce9aa3a-6122-41e1-8d31-0a98fe98fd73" />

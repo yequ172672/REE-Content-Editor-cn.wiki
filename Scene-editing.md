@@ -1,17 +1,17 @@
-After any file with 3D scenes is opened (.scn, .pfb), the Scenes menu shows up in the editor window toolbar with a list of loaded scenes. Clicking one of them will make them active and open the 3D Scene window. All game objects of the active scene will have an additional eye icon next to them in the UI that can used to toggle their visibility to help declutter the view.
+打开任何包含 3D 场景的文件（.scn、.pfb）后，编辑器窗口工具栏会出现 Scenes（场景）菜单，并列出已加载的场景。点击其中一个场景即可将其设为活动场景并打开 3D Scene（3D 场景）窗口。活动场景中的所有游戏对象旁边都会在 UI（用户界面）中显示一个额外的眼睛图标，可用来切换对象可见性，帮助整理视图。
 
-## Controls
-The main 3D view can be navigated by holding down the right mouse button to rotate the camera and the WASD + QE keys to move around. Holding down shift while moving increases the movement speed.
+## 控制（Controls）
+按住鼠标右键旋转摄像机，并使用 WASD + QE 键移动，即可在主 3D 视图中导航。移动时按住 shift 会提高移动速度。
 
-There are several scene-specific hotkeys that are very useful with navigating and decluttering scenes - listed and configurable from Settings > Hotkeys > Scene. 
+有几个与场景相关的快捷键对于导航和整理场景非常有用，可以在 Settings > Hotkeys > Scene 中查看和配置。
 
-## Editing flow
-The recommended flow for editing any big scene files is to first, create a bundle (Menu > Workspace > Active bundle > Create new...) or pick an existing one from the list if you already have any. This will simplify resource management for the user and let Content Editor handle opening modded files instead of the original ones automatically. If you have an existing mod or some modded files, you can also create a bundle directly from a folder or PAK file.
+## 编辑流程（Editing flow）
+编辑大型场景文件时，建议先创建一个 bundle（资源包）（Menu（菜单） > Workspace（工作区） > Active bundle（活动资源包） > Create new...（新建……）），或者从列表中选择已有 bundle。这样可以简化资源管理，并让 Content Editor 自动处理打开 mod 文件，而不是原始文件。如果已有 mod 或 mod 文件，也可以直接从文件夹或 PAK 文件创建 bundle。
 
-For scene editing it's usually best to start by opening the master/main scene file from the PAK Browser for whichever game you're trying to edit. Most of the games have preset bookmarks pointing to the main scene file. From there, you then navigate to the specific location/area/scene you're trying to modify. Once you've identified which exactly scene it is, save it to bundle before starting to make your changes. Clicking on any 3D mesh in the scene will select the game object it belongs to, showing you all of its components. The main ones to look for are Mesh and Colliders, but of course all components exist for something.
+编辑场景时，通常最好先从 PAK Browser 打开要编辑游戏的主场景文件。大多数游戏都有指向主场景文件的预设书签。接下来导航到要修改的具体位置/区域/场景。确定具体场景后，在开始更改前将其保存到 bundle。点击场景中的任意 3D 网格即可选中其所属的游戏对象，并显示该对象的全部组件。主要需要查找的是 Mesh 和 Colliders，但当然所有组件都有各自用途。
 
-When you have an active bundle, whenever you want to edit any file, instead of the normal save/save as buttons you then also have an additional "Save to bundle" button. This will automatically set up file paths in the bundle.json file and store the original file's target path so it can be used for mapping the file back to the original file it's supposed to replace. You can also use "save to bundle as new file" to make a full copy that will not replace the original file, this is usually useful if you're trying to add new content or alternative outfits. The target path can be edited through the bundle manager at any time.
+激活 bundle 后，编辑文件时，除了普通的保存/另存为按钮，还会出现一个额外的 “Save to bundle（保存到资源包）” 按钮。它会自动在 bundle.json 中设置文件路径，并保存原始文件的目标路径，以便将该文件映射回它要替换的原始文件。也可以使用 “save to bundle as new file（以新文件保存到资源包）” 创建不会替换原文件的完整副本，这通常适合添加新内容或替代服装。之后随时都可以通过 bundle manager（资源包管理器）编辑目标路径。
 
-For some additional resource files like mesh colliders, you may need to reopen the scene (from the scenes menu) or edit the resource path in the component that references it, before it updates in the scene view.
+对于网格碰撞体等附加资源文件，可能需要重新打开场景（从 Scenes（场景）菜单打开），或编辑引用该资源的组件中的资源路径，场景视图才会更新。
 
-When you're ready to try testing it ingame, you can then use File > Apply patches (loose) or (PAK) to save all active bundles into the game folder. Loose files are usually the better choice when testing, because it's faster to reload files. It will overwrite any unknown mod files so be careful if you have any (non-Content Editor) mods active and modifying the same files. Depending on the game and which files were edited, sometimes reloading from menu to game is enough, sometimes you may need to do a full game restart for changes to apply.
+准备在游戏中测试时，可以使用 File（文件） > Apply patches（应用补丁） (loose（松散文件）) 或 (PAK)，将所有活动 bundle 保存到游戏文件夹。测试时通常更适合使用 loose files（松散文件），因为重新加载文件更快。该操作会覆盖未知的 mod 文件，因此如果有任何（非 Content Editor）mod 正在启用并修改相同文件，请务必小心。根据游戏和修改文件的不同，有时从菜单重新加载回游戏就足够了，有时则需要完全重启游戏才能应用更改。

@@ -1,38 +1,38 @@
-Content Editor also supports some light scripting features with Lua integration to take care of repetitive tasks quickly for power users.
+Content Editor 还支持通过 Lua 集成提供一些轻量脚本功能，方便高级用户快速处理重复性任务。
 
-Available global variables and libraries:
-- `_G` and `_VERSION`
-- Core language methods (pairs, ipairs, pcall, ...)
-- Standard libraries: `bit32`, `string`, `table`, `math`
-- Additional global objects:
-- `json` (same API as REFramework: https://cursey.github.io/reframework-book/api/json.html)
-- `env` (see [LuaWorkspace](https://github.com/kagenocookie/REE-Content-Editor/blob/master/ContentEditor.App/LuaApi/Modules/LuaWorkspaceWrapper.cs) for accessible methods and properties)
-- `window` (see [LuaWindow](https://github.com/kagenocookie/REE-Content-Editor/blob/master/ContentEditor.App/LuaApi/Modules/LuaWindowWrapper.cs) for accessible methods and properties)
+可用的全局变量和库：
+- `_G` 和 `_VERSION`
+- 核心语言方法（pairs、ipairs、pcall、...）
+- 标准库：`bit32`、`string`、`table`、`math`
+- 其他全局对象：
+- `json`（与 REFramework 相同的 API：https://cursey.github.io/reframework-book/api/json.html）
+- `env`（可访问的方法和属性见 [LuaWorkspace](https://github.com/kagenocookie/REE-Content-Editor/blob/master/ContentEditor.App/LuaApi/Modules/LuaWorkspaceWrapper.cs)）
+- `window`（可访问的方法和属性见 [LuaWindow](https://github.com/kagenocookie/REE-Content-Editor/blob/master/ContentEditor.App/LuaApi/Modules/LuaWindowWrapper.cs)）
 
-User lua scripts are by default stored in `%AppData%/REE-Content-Editor/user/lua` (based on the user data file path setting) and can be picked directly via a searchable combo box as long as they're inside that folder.
+用户 Lua 脚本默认存放在 `%AppData%/REE-Content-Editor/user/lua`（路径基于用户数据文件路径设置）。只要脚本位于该文件夹内，就可以通过可搜索的组合框直接选择。
 
-**Most lua actions bypass the undo system so be careful what you're doing and don't run code you're not sure about because it could be doing anything.**
+**大多数 Lua 操作都会绕过撤销系统，因此请谨慎操作；不要运行自己不确定的代码，因为它可能执行任何操作。**
 
-Keep in mind that methods usually need to be called with the `:` operator e.g. `env.files:load("path.tex")` when they aren't declared static.
+请注意，方法通常需要使用 `:` 运算符调用，例如方法未声明为静态方法时，应调用 `env.files:load("path.tex")`。
 
-Most types have a `type_info` property that lists all of that type's fields and methods that can be used to find what can be accessed, and `:get_type_name()` method to get the name. You can also auto generate lua type definition files anytime using the `Edit > Dump editor Lua types` menu item and point your code editor to it as a workspace library (see the [.luarc.json](https://github.com/kagenocookie/REE-Content-Editor/blob/master/docs/scripts/.luarc.json) file for an example).
+大多数类型都有 `type_info` 属性，其中列出该类型的所有字段和方法，可用于查找可访问的内容；还提供 `:get_type_name()` 方法来获取类型名称。你还可以随时通过 `Edit > Dump editor Lua types` 菜单项自动生成 Lua 类型定义文件，并将代码编辑器指向该文件，将其作为工作区库使用（示例见 [.luarc.json](https://github.com/kagenocookie/REE-Content-Editor/blob/master/docs/scripts/.luarc.json)）。
 
-## Macros
+## 宏（Macros）
 
-The Macro Shelf allows users to create custom macros for their lua scripts with plenty of customization options.
+Macro Shelf（宏架）允许用户为 Lua 脚本创建自定义宏，并提供丰富的自定义选项。
 
-When creating a macro you ***must select a lua script from within the user data file path.***
+创建宏时，***必须从用户数据文件路径中选择 Lua 脚本。***
 
-Give it a name and a description. The description will show up as tooltip whenever you hover over the macro. 
-The group option determines which tab the macro will slot into. You can either pick an existing group or create a new one.
-After that, choose the most relevant icon from the dropdown menu and adjust its color to your liking.
+为宏填写名称和说明。将鼠标悬停在宏上时，说明会显示为工具提示。
+Group（组）选项决定宏会放入哪个选项卡。可以选择已有组，也可以创建新组。
+然后从下拉菜单中选择最合适的图标，并按喜好调整颜色。
 
-The **Game Specific** checkbox determines how the macro is handled.
-When enabled, the macro will only appear for the game that is currently active.
-When disabled, the macro becomes global and will appear for every game supported by Content Editor.
-(If you want a macro to show up for only a handful of games, copy the macro json into the corresponding `[userDataPath]/lua/macros/[gameName]/` folders.)
+**Game Specific（游戏专用）**复选框决定宏的处理方式。
+启用后，宏只会显示在当前活动的游戏中。
+禁用后，宏会变成全局宏，并显示在 Content Editor 支持的每个游戏中。
+（如果希望宏只显示在少数几个游戏中，请将宏 JSON 复制到相应的 `[userDataPath]/lua/macros/[gameName]/` 文件夹。）
 
-Once you've finished setting up your macro, it can be shared if packaged correctly i.e.:
+完成宏设置后，只要按正确方式打包，就可以分享宏，例如：
 ```
 \---lua
     |   
@@ -48,20 +48,20 @@ Once you've finished setting up your macro, it can be shared if packaged correct
             myScript_RE7RT.lua
 ```
 
-## Random script examples
-Find the file paths of all ui related msg files (uses same filtering as PAK Browser)
+## 随机脚本示例（Random script examples）
+查找所有与 UI 相关的 msg 文件路径（使用与 PAK Browser 相同的过滤规则）
 ```lua
 local files = env:find_files('**ui**.msg.*')
 print(files)
 ```
 
-Find the translation of a specific translation key or guid.
+查找特定翻译键或 guid 的翻译。
 ```lua
 print(env.messages:translate("CentCE_3300_0010_ch0600"))
 print(env.messages:translate_guid("05406aa7-d235-4f31-a3a9-7ee95ca76e8a"))
 ```
 
-Create a new instance of a RSZ class and add it to a specific .user file.
+创建 RSZ 类的新实例，并将其添加到指定的 .user 文件。
 ```lua
 local user = env.files:load('natives/stm/event/resource/costumecatalog/ch0200.user.3')
 local newInstance = env.types:create('app.TimelineEventCostumeCatalog.Unit')
@@ -72,13 +72,13 @@ newInstance._PresetID = 42
 user.resource.File.Instance._Resources:Add(newInstance)
 ```
 
-Open the editor UI for a specific file
+打开指定文件的编辑器 UI
 ```lua
 local file = env.files:load('natives/stm/event/resource/costumecatalog/ch0200.user.3')
 window:open_editor(file)
 ```
 
-Disable the "Translation" flag from all mot clips inside a specific motlist.
+禁用指定 motlist 中所有 mot clip 的 “Translation” 标志。
 ```lua
 local file = env.files:load('Animation/ch/ch53/motlist/ch53_000_com.motlist.751')
 if not file then print('ERROR: File not found') return end
